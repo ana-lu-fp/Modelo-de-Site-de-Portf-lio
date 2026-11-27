@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instituto Sereno — Psicologia Clínica & Bem-Estar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- HEADER: TÍTULOS E ABAS DE NAVEGAÇÃO NA MESMA LINHA -->
+    <header>
+        <div class="container nav-wrap">
+            <a href="#inicio" class="brand" onclick="navegarPara('inicio'); return false;">
+                <div class="brand-icon">
+                    <i data-lucide="leaf" style="width:20px; height:20px;"></i>
+                </div>
+                <div class="brand-text">
+                    <strong>Instituto Sereno</strong>
+                    <span>Psicologia Clínica • CRP 08/24910</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" id="desktopNav">
+                <a href="#inicio" data-target="inicio" class="active" onclick="navegarPara('inicio'); return false;">Início</a>
+                <a href="#sobre" data-target="sobre" onclick="navegarPara('sobre'); return false;">Sobre a Clínica</a>
+                <a href="#procedimentos" data-target="procedimentos" onclick="navegarPara('procedimentos'); return false;">Procedimentos</a>
+                <a href="#consultorio" data-target="consultorio" onclick="navegarPara('consultorio'); return false;">Consultório</a>
+                <a href="#feedbacks" data-target="feedbacks" onclick="navegarPara('feedbacks'); return false;">Depoimentos</a>
+                <a href="#agendamento" data-target="agendamento" onclick="navegarPara('agendamento'); return false;">Agendamento</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#agendamento" class="btn-whatsapp-nav interactive-btn" onclick="navegarPara('agendamento'); return false;">
+                    <i data-lucide="calendar-heart" style="width:17px; height:17px;"></i>
+                    <span>Agendar Sessão</span>
+                </a>
+                <button class="mobile-menu-btn interactive-btn" onclick="toggleMobileMenu()" aria-label="Abrir menu">
+                    <svg width="24" height="20" viewBox="0 0 24 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="24" height="3.2" rx="1.6" fill="currentColor"/>
+                        <rect y="8.4" width="24" height="3.2" rx="1.6" fill="currentColor"/>
+                        <rect y="16.8" width="24" height="3.2" rx="1.6" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MENU MOBILE -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+        <a href="#inicio" onclick="navegarPara('inicio'); toggleMobileMenu(); return false;">Início</a>
+        <a href="#sobre" onclick="navegarPara('sobre'); toggleMobileMenu(); return false;">Sobre a Clínica</a>
+        <a href="#procedimentos" onclick="navegarPara('procedimentos'); toggleMobileMenu(); return false;">Procedimentos</a>
+        <a href="#consultorio" onclick="navegarPara('consultorio'); toggleMobileMenu(); return false;">Consultório</a>
+        <a href="#feedbacks" onclick="navegarPara('feedbacks'); toggleMobileMenu(); return false;">Depoimentos</a>
+        <a href="#agendamento" onclick="navegarPara('agendamento'); toggleMobileMenu(); return false;">Agendamento</a>
+    </div>
+
+    <!-- HERO COM VÍDEO DE FUNDO -->
+    <section id="inicio" class="hero">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-sunlight-shining-through-the-leaves-of-a-tree-4053-large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-badge">
+                    <i data-lucide="sparkles" style="width:15px; height:15px;"></i>
+                    <span>Clínica de Psicologia • Presencial & Online</span>
+                </div>
+                <h1>Um espaço seguro para <em>acolher</em> sua história e ressignificar caminhos.</h1>
+                <p>No <strong>Instituto Sereno Psicologia</strong>, oferecemos psicoterapia individualizada com escuta ética, empática e baseada em evidências científicas para cuidar da sua saúde emocional.</p>
+                <div class="hero-actions">
+                    <a href="#agendamento" class="btn-primary interactive-btn" onclick="navegarPara('agendamento'); return false;">
+                        <i data-lucide="message-circle" style="width:18px; height:18px;"></i>
+                        Agendar pelo WhatsApp
+                    </a>
+                    <a href="#procedimentos" class="btn-secondary interactive-btn" onclick="verTodosProcedimentos(true)">
+                        Ver Todos os Procedimentos
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-portrait-box">
+                <div class="portrait-frame">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=85" alt="Dra. Helena Vasconcelos - Diretora Clínica">
+                </div>
+                <div class="floating-crp">
+                    <i data-lucide="shield-check" style="width:24px; height:24px;"></i>
+                    <div>
+                        <strong style="display:block; font-size:0.88rem; color:var(--sage-deep);">Dra. Helena Vasconcelos</strong>
+                        <span style="font-size:0.78rem; color:var(--text-muted);">Diretora Clínica • CRP 08/24910</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE A EMPRESA / CLÍNICA -->
+    <section id="sobre" class="section about-section reveal">
+        <div class="container about-grid">
+            <div class="about-img-wrap">
+                <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=85" alt="Sala acolhedora do Instituto Sereno Psicologia">
+            </div>
+            <div>
+                <span class="section-tag">Sobre a Clínica</span>
+                <h2 class="section-title">Cuidado emocional com ética, ciência e acolhimento humano</h2>
+                <p style="color:var(--text-muted); margin-bottom:14px; margin-top:14px;">Fundado em 2018 em Paranaguá, o <strong>Instituto Sereno Psicologia Clínica Ltda.</strong> nasceu com o propósito de tornar o cuidado com a saúde mental acessível, acolhedor e pautado pelo rigor técnico.</p>
+                <p style="color:var(--text-muted); margin-bottom:20px;">Sob a coordenação clínica da <strong>Dra. Helena Vasconcelos (CRP 08/24910)</strong>, especialista em Terapia Cognitivo-Comportamental e Saúde Mental do Adulto, nossa clínica reúne profissionais qualificados para atender jovens, adultos, casais e famílias.</p>
+
+                <div class="company-badges">
+                    <span class="company-badge"><i data-lucide="award" style="width:16px; height:16px;"></i> +8 Anos de Experiência Clínica</span>
+                    <span class="company-badge"><i data-lucide="file-check" style="width:16px; height:16px;"></i> Nota Fiscal para Reembolso</span>
+                    <span class="company-badge"><i data-lucide="building-2" style="width:16px; height:16px;"></i> CNPJ 31.842.910/0001-45</span>
+                </div>
+
+                <div class="pillars-list">
+                    <div class="pillar-item">
+                        <i data-lucide="heart-handshake" style="width:20px; height:20px;"></i>
+                        <div>
+                            <strong>Escuta Qualificada</strong>
+                            <span>Acolhimento sem julgamentos</span>
+                        </div>
+                    </div>
+                    <div class="pillar-item">
+                        <i data-lucide="compass" style="width:20px; height:20px;"></i>
+                        <div>
+                            <strong>Base Científica</strong>
+                            <span>TCC e abordagens humanizadas</span>
+                        </div>
+                    </div>
+                    <div class="pillar-item">
+                        <i data-lucide="lock" style="width:20px; height:20px;"></i>
+                        <div>
+                            <strong>Sigilo Integral</strong>
+                            <span>Proteção ética e LGPD</span>
+                        </div>
+                    </div>
+                    <div class="pillar-item">
+                        <i data-lucide="video" style="width:20px; height:20px;"></i>
+                        <div>
+                            <strong>Presencial & Online</strong>
+                            <span>Atendimento no Brasil e exterior</span>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#agendamento" class="btn-primary interactive-btn" onclick="navegarPara('agendamento'); return false;">
+                    Agendar Primeira Conversa <i data-lucide="arrow-right" style="width:17px; height:17px;"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCEDIMENTOS REALIZADOS -->
+    <section id="procedimentos" class="section reveal">
+        <div class="container">
+            <div class="section-header-inline">
+                <div>
+                    <span class="section-tag">Áreas de Atuação</span>
+                    <h2 class="section-title">Procedimentos Realizados</h2>
+                    <p class="section-desc">Conheça nossos principais atendimentos clínicos. Clique em "Ver todos" para visualizar o catálogo completo.</p>
+                </div>
+
+                <button id="btnVerTodos" class="btn-view-all interactive-btn" onclick="verTodosProcedimentos()">
+                    <i data-lucide="grid" style="width:17px; height:17px;"></i>
+                    <span id="btnVerTodosText">Ver todos (8)</span>
+                </button>
+            </div>
+
+            <!-- FILTROS POR CATEGORIA (APARECE AO CLICAR EM VER TODOS) -->
+            <div class="filter-bar" id="filterBar" style="display:none;">
+                <button class="filter-pill active interactive-btn" onclick="filtrarProcedimentos('Todos', this)">Todos os Procedimentos</button>
+                <button class="filter-pill interactive-btn" onclick="filtrarProcedimentos('Individual', this)">Terapia Individual</button>
+                <button class="filter-pill interactive-btn" onclick="filtrarProcedimentos('Casal & Família', this)">Casal & Família</button>
+                <button class="filter-pill interactive-btn" onclick="filtrarProcedimentos('Avaliação & Carreira', this)">Avaliação & Carreira</button>
+            </div>
+
+            <div class="procedures-grid" id="proceduresGrid"></div>
+        </div>
+    </section>
+
+    <!-- CARROSSEL DO ESTABELECIMENTO -->
+    <section id="consultorio" class="section clinic-section reveal">
+        <div class="container">
+            <div class="section-header-center">
+                <span class="section-tag">Infraestrutura</span>
+                <h2 class="section-title">Conheça Nosso Estabelecimento</h2>
+                <p class="section-desc">Salas climatizadas, isolamento acústico certificado, acessibilidade e ambiente pensado para o seu conforto emocional.</p>
+            </div>
+
+            <div class="carousel-wrapper">
+                <div class="carousel-track" id="clinicTrack">
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85" alt="Sala de Atendimento Individual 01">
+                        <div class="slide-caption">
+                            <strong>Consultório 01 — Atendimento Individual</strong>
+                            <span>Poltronas ergonômicas, acústica isolada e iluminação natural acolhedora.</span>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=85" alt="Recepção e Sala de Espera">
+                        <div class="slide-caption">
+                            <strong>Recepção & Espaço de Acolhimento</strong>
+                            <span>Ambiente sereno com chás naturais, biblioteca terapêutica e aromaterapia.</span>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=85" alt="Sala de Terapia de Casal e Família">
+                        <div class="slide-caption">
+                            <strong>Consultório 02 — Terapia de Casal & Família</strong>
+                            <span>Sala ampla e reservada para encontros familiares e mediação de conflitos.</span>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=85" alt="Sala de Telepsicologia">
+                        <div class="slide-caption">
+                            <strong>Estação de Atendimento Online</strong>
+                            <span>Estrutura com internet dedicada e sigilo total para sessões por videochamada.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-nav carousel-prev interactive-btn" onclick="moveClinicSlide(-1)" aria-label="Slide anterior">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+                <button class="carousel-nav carousel-next interactive-btn" onclick="moveClinicSlide(1)" aria-label="Próximo slide">
+                    <i data-lucide="chevron-right"></i>
+                </button>
+
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEEDBACKS DE CLIENTES -->
+    <section id="feedbacks" class="section reveal">
+        <div class="container">
+            <div class="section-header-center">
+                <span class="section-tag">Experiências Reais</span>
+                <h2 class="section-title">Feedbacks de Pacientes</h2>
+                <p class="section-desc">Relatos compartilhados voluntariamente com preservação de identidade, respeitando o Código de Ética Profissional do Psicólogo.</p>
+            </div>
+
+            <div class="feedback-grid">
+                <div class="feedback-card">
+                    <div>
+                        <i data-lucide="quote" class="quote-icon" style="width:28px; height:28px;"></i>
+                        <p>"Procurei o Instituto Sereno em um momento de forte esgotamento profissional e ansiedade. A escuta acolhedora e as ferramentas práticas da terapia me devolveram clareza e equilíbrio."</p>
+                    </div>
+                    <div class="patient-meta">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Paciente M.C." class="patient-avatar-shadow">
+                        <div>
+                            <strong>Mariana C., 32 anos</strong>
+                            <small>Psicoterapia Individual • Atendimento Presencial</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feedback-card">
+                    <div>
+                        <i data-lucide="quote" class="quote-icon" style="width:28px; height:28px;"></i>
+                        <p>"Mesmo morando fora do país, realizo minhas sessões online semanalmente e me sinto totalmente acolhido. O agendamento pelo WhatsApp é rápido e a pontualidade é impecável."</p>
+                    </div>
+                    <div class="patient-meta">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Paciente R.A." class="patient-avatar-shadow">
+                        <div>
+                            <strong>Rafael A., 29 anos</strong>
+                            <small>Psicoterapia Online • Ansiedade & Carreira</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feedback-card">
+                    <div>
+                        <i data-lucide="quote" class="quote-icon" style="width:28px; height:28px;"></i>
+                        <p>"A terapia de casal nos ajudou a reconstruir o diálogo sem mágoas. O ambiente do consultório transmite muita paz desde a recepção até o final do atendimento."</p>
+                    </div>
+                    <div class="patient-meta">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" alt="Paciente F.S." class="patient-avatar-shadow">
+                        <div>
+                            <strong>Fernanda & Lucas</strong>
+                            <small>Terapia de Casal • Atendimento Presencial</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AGENDAMENTO PELO WHATSAPP -->
+    <section id="agendamento" class="section reveal">
+        <div class="container">
+            <div class="booking-box">
+                <div class="booking-info">
+                    <span class="section-tag">Agendamento Rápido</span>
+                    <h2>Agende sua Sessão pelo WhatsApp</h2>
+                    <p>Selecione o procedimento desejado e envie sua solicitação diretamente para a nossa secretaria clínica. Retornamos com os horários disponíveis no mesmo dia.</p>
+
+                    <div class="contact-detail">
+                        <i data-lucide="map-pin" style="width:19px; height:19px;"></i>
+                        <span><strong>Endereço:</strong> Av. Gabriel de Lara, 850 — Sala 304, Centro, Paranaguá/PR</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i data-lucide="clock" style="width:19px; height:19px;"></i>
+                        <span><strong>Horário:</strong> Segunda a Sexta, das 08h às 20h • Sábados das 08h às 13h</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i data-lucide="phone" style="width:19px; height:19px;"></i>
+                        <span><strong>WhatsApp:</strong> (41) 99888-7766 • contato@institutosereno.com.br</span>
+                    </div>
+                </div>
+
+                <form onsubmit="enviarAgendamentoWhatsApp(event)">
+                    <div class="form-group">
+                        <label for="pacNome">Nome Completo</label>
+                        <input type="text" id="pacNome" required placeholder="Digite seu nome completo">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pacProcedimento">Procedimento</label>
+                            <select id="pacProcedimento">
+                                <option value="Psicoterapia Individual">Psicoterapia Individual</option>
+                                <option value="Manejo de Ansiedade e Estresse">Manejo de Ansiedade e Estresse</option>
+                                <option value="Terapia de Casal">Terapia de Casal</option>
+                                <option value="Orientação Vocacional e Carreira">Orientação Vocacional e Carreira</option>
+                                <option value="Terapia Familiar Sistêmica">Terapia Familiar Sistêmica</option>
+                                <option value="Avaliação Psicológica">Avaliação Psicológica</option>
+                                <option value="Plantão de Acolhimento Emocional">Plantão de Acolhimento Emocional</option>
+                                <option value="Psicoterapia Online">Psicoterapia Online</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pacModalidade">Modalidade</label>
+                            <select id="pacModalidade">
+                                <option value="Presencial (Paranaguá/PR)">Presencial (Paranaguá/PR)</option>
+                                <option value="Online (Videochamada)">Online (Videochamada)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pacTurno">Preferência de Dia e Turno</label>
+                        <input type="text" id="pacTurno" required placeholder="Ex: Terças ou quintas no período da tarde">
+                    </div>
+
+                    <button type="submit" class="btn-primary interactive-btn" style="width:100%; justify-content:center; background:#25D366; box-shadow: 0 12px 28px rgba(37, 211, 102, 0.34);">
+                        <i data-lucide="message-circle" style="width:19px; height:19px;"></i>
+                        Confirmar Solicitação no WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER COM ABAS FUNCIONANDO E DADOS INSTITUCIONAIS -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Instituto Sereno Psicologia</h4>
+                    <p style="font-size:0.9rem; color:#CBD5CE; margin-bottom:14px;">Clínica de Psicologia e Bem-Estar Emocional dedicada ao atendimento ético, humanizado e sigiloso.</p>
+                    <p style="font-size:0.82rem; color:#A5B5AC;">CNPJ: 31.842.910/0001-45<br>Responsável Técnica: Dra. Helena Vasconcelos • CRP 08/24910</p>
+                </div>
+
+                <div>
+                    <h4>Navegação Rápida</h4>
+                    <ul>
+                        <li><a href="#inicio" onclick="navegarPara('inicio'); return false;"><i data-lucide="chevron-right" style="width:14px; height:14px;"></i> Início</a></li>
+                        <li><a href="#sobre" onclick="navegarPara('sobre'); return false;"><i data-lucide="chevron-right" style="width:14px; height:14px;"></i> Sobre a Clínica</a></li>
+                        <li><a href="#procedimentos" onclick="verTodosProcedimentos(true)"><i data-lucide="chevron-right" style="width:14px; height:14px;"></i> Todos os Procedimentos</a></li>
+                        <li><a href="#consultorio" onclick="navegarPara('consultorio'); return false;"><i data-lucide="chevron-right" style="width:14px; height:14px;"></i> Nosso Consultório</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Atendimento</h4>
+                    <ul>
+                        <li><a href="#feedbacks" onclick="navegarPara('feedbacks'); return false;"><i data-lucide="chevron-right" style="width:14px; height:14px;"></i> Depoimentos</a></li>
+                        <li><a href="#agendamento" onclick="navegarPara('agendamento'); return false;"><i data-lucide="chevron-right" style="width:14px; height:14px;"></i> Agendar Sessão</a></li>
+                        <li><a href="https://wa.me/5541998887766" target="_blank" rel="noopener"><i data-lucide="chevron-right" style="width:14px; height:14px;"></i> WhatsApp Direto</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Contato & Localização</h4>
+                    <p style="font-size:0.88rem; color:#CBD5CE; margin-bottom:8px;">Av. Gabriel de Lara, 850 — Sala 304<br>Centro, Paranaguá — PR, CEP 83203-550</p>
+                    <p style="font-size:0.88rem; color:#CBD5CE; margin-bottom:8px;">Tel / WhatsApp: (41) 99888-7766</p>
+                    <p style="font-size:0.88rem; color:#CBD5CE;">E-mail: contato@institutosereno.com.br</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 Instituto Sereno Psicologia Clínica Ltda. — Todos os direitos reservados.</span>
+                <span>Atendimento psicológico em conformidade com as normas do Conselho Federal de Psicologia (CFP).</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
